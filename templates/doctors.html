@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Doctors
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center">Our Doctors</h1>
+<hr>
+
+<div class="container bg-light">
+  <div class="row justify-content-center">
+    {% for d in doctors %}
+      <div class="col-md-6 col-lg-4 mb-4 d-flex justify-content-center">
+        <div class="card text-center" style="width: 18rem;">
+          <img src="{{ d.doc_image.url }}" class="card-img-top" alt="Doctor Image">
+          <div class="card-body">
+            <h5 class="card-title">Dr. {{ d.doc_name }}</h5>
+            <p class="card-text">{{ d.doc_spec }}</p>
+            <h6>{{ d.dep_name }} Department</h6>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
